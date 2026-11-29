@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday + Sorry 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#2b1b3d;--sun:#ffd23f;--tomato:#ff5a4f;--mint:#3ddc97;--pink:#ffd6e5;--ink:#2b1b3d}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Baloo 2','Segoe UI',sans-serif;background:var(--pink);color:var(--ink);overflow:hidden;text-align:center}
+.page{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px;overflow-y:auto}
+.page.on{display:flex;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+#p1{background:var(--sun)}#p2{background:var(--pink)}#p3{background:#e3d4ff}#p4{background:#fff3b0}#p5{background:#cfe9ff}#p6{background:var(--mint)}
+#pk{background:#ffe9a8}
+.rk{width:min(78vw,320px);height:min(78vw,320px);position:relative;animation:bob 3s ease-in-out infinite}
+.rk svg,.rk img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--ink);background:#fff7d6;box-shadow:0 6px 0 var(--ink)}
+.rk img{display:none;position:absolute;inset:0}
+.glow{animation:spin 14s linear infinite;transform-origin:150px 150px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hrt{animation:blink 1.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{50%{transform:scale(1.3)}}
+h1{font-size:clamp(2rem,8vw,3.6rem);font-weight:800;line-height:1.05}
+p{font-size:clamp(1.05rem,3.6vw,1.35rem);max-width:30ch;line-height:1.35;font-weight:500}
+.btn{font:inherit;font-weight:800;font-size:1.2rem;border:3px solid var(--ink);background:var(--tomato);color:#fff;padding:12px 28px;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
+.big{font-size:clamp(5rem,28vw,9rem);line-height:1;user-select:none}
+.gift{cursor:pointer;animation:shake 1.4s infinite}
+@keyframes shake{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-10deg) scale(1.08)}75%{transform:rotate(10deg) scale(1.08)}85%{transform:rotate(-6deg)}95%{transform:rotate(6deg)}}
+.cake{position:relative;display:inline-block;animation:bob 1.8s ease-in-out infinite}
+.cake .flame{position:absolute;top:-.55em;left:50%;transform:translateX(-50%);font-size:.45em;animation:flick .25s infinite alternate}
+@keyframes flick{from{transform:translateX(-50%) scale(1) rotate(-6deg)}to{transform:translateX(-50%) scale(1.2) rotate(6deg)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.crew{display:flex;gap:10px;font-size:clamp(2.4rem,11vw,4rem)}
+.crew span{display:inline-block;animation:dance .8s ease-in-out infinite alternate}
+.crew span:nth-child(2){animation-delay:.2s}.crew span:nth-child(3){animation-delay:.4s}.crew span:nth-child(4){animation-delay:.6s}
+@keyframes dance{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(-16px) rotate(12deg)}}
+.cry{animation:sob 1s infinite}
+@keyframes sob{50%{transform:translateY(6px) scale(.96)}}
+.tear{display:inline-block;animation:drip 1.2s infinite}
+@keyframes drip{from{transform:translateY(-8px);opacity:1}to{transform:translateY(28px);opacity:0}}
+.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;min-height:70px;align-items:center}
+/* candles */
+.candles{display:flex;gap:clamp(8px,3vw,22px);align-items:flex-end}
+.candle{cursor:pointer;background:none;border:0;font:inherit;display:flex;flex-direction:column;align-items:center;transition:transform .15s}
+.candle:hover{transform:scale(1.1)}
+.candle .f{font-size:clamp(2rem,9vw,3.2rem);animation:flick2 .3s infinite alternate;height:1.3em}
+.candle .s{font-size:clamp(2.4rem,11vw,4rem)}
+.candle.out .f{animation:smoke 1s forwards}
+@keyframes flick2{from{transform:scale(1) rotate(-6deg)}to{transform:scale(1.2) rotate(6deg)}}
+@keyframes smoke{to{transform:translateY(-30px) scale(.4);opacity:.3}}
+.tbase{font-size:clamp(4rem,20vw,6.5rem)}
+/* report card */
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px 18px;width:min(92vw,420px);box-shadow:0 6px 0 var(--ink);text-align:left}
+.card h2{font-size:1.5rem;text-align:center;margin-bottom:6px}
+.stat{margin:10px 0}
+.stat b{display:flex;justify-content:space-between;font-size:1.05rem}
+.bar{height:16px;border:2px solid var(--ink);border-radius:99px;background:#eee;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--tomato);border-radius:99px;transition:width 1.4s cubic-bezier(.2,.9,.3,1)}
+.bar i.g{background:var(--mint)}
+/* misc */
+canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg i{position:absolute;bottom:-60px;font-style:normal;font-size:2rem;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(30deg)}}
+.page>*{position:relative;z-index:1}
+#mute{position:fixed;top:12px;right:12px;z-index:30;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 0 var(--ink);display:none}
+#mute:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+
+<div class="bg" id="bg"></div>
+<canvas id="c"></canvas>
+<button id="mute" aria-label="Music on/off">🔊</button>
+
+<!-- PAGE 1: gift -->
+<section class="page on" id="p1">
+  <div class="big gift" id="gift" role="button" tabindex="0" aria-label="Gift kholo">🎁</div>
+  <h1>Ek surprise che, <span class="nm"></span>!</h1>
+  <p>Gift upar tap kar &amp; kholi nakh 👀 (Sound on rakhje 🔊)</p>
+</section>
+
+<!-- PAGE 2: wish -->
+<section class="page" id="p2">
+  <div class="big cake">🎂<span class="flame">🔥</span></div>
+  <h1>Happy Birthday<br><span class="nm"></span>! 🥳</h1>
+  <p>Canada ma thand bahu hase, pan Gujarat thi garmagarm wishes! Tu 1 varas moto thayo, pan akkal haji pan 0 j che 😜</p>
+  <div class="crew"><span>🦁</span><span>🐵</span><span>🐧</span><span>🦄</span></div>
+  <button class="btn" data-next="pk">Ek khaas aashirvad 🙏</button>
+</section>
+
+
+<!-- PAGE: Radha Krishna -->
+<section class="page" id="pk">
+  <div class="rk">
+    <img src="radha-krishna.jpg" alt="Radha Krishna" onload="this.style.display='block'" onerror="this.remove()">
+    <svg viewBox="0 0 300 300" role="img" aria-label="Radha Krishna illustration">
+      <g class="glow" opacity=".55">
+        <circle cx="150" cy="150" r="118" fill="none" stroke="#ffc107" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/>
+      </g>
+      <circle cx="150" cy="150" r="104" fill="#fff0c2"/>
+      <!-- Krishna -->
+      <path d="M66 172L134 172L142 262L58 262Z" fill="#ffc933"/>
+      <path d="M72 114Q100 106 128 114L134 176L66 176Z" fill="#5b8def"/>
+      <path d="M78 118Q100 154 122 118" fill="none" stroke="#ff6fa1" stroke-width="6" stroke-dasharray="1 7" stroke-linecap="round"/>
+      <ellipse cx="100" cy="78" rx="26" ry="24" fill="#1b1b2f"/>
+      <circle cx="100" cy="90" r="22" fill="#5b8def"/>
+      <path d="M79 70L89 54L100 64L111 54L121 70Z" fill="#ffc107"/>
+      <path d="M100 58Q96 38 106 22" fill="none" stroke="#1fa37a" stroke-width="3"/>
+      <ellipse cx="106" cy="24" rx="6" ry="9" fill="#1fa37a"/><circle cx="106" cy="25" r="3" fill="#1b3fa0"/>
+      <circle cx="92" cy="90" r="3" fill="#1b1b2f"/><circle cx="108" cy="90" r="3" fill="#1b1b2f"/>
+      <path d="M93 100Q100 106 107 100" fill="none" stroke="#1b1b2f" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="90" y1="106" x2="158" y2="146" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="94" cy="112" r="6" fill="#5b8def"/><circle cx="132" cy="140" r="6" fill="#5b8def"/>
+      <!-- Radha -->
+      <path d="M170 160L240 160L258 262L152 262Z" fill="#ff6fa1"/>
+      <path d="M160 250L250 250" stroke="#ffc107" stroke-width="5"/>
+      <path d="M178 116Q205 108 232 116L236 170L174 170Z" fill="#ff9e3d"/>
+      <circle cx="205" cy="82" r="28" fill="#1b1b2f"/>
+      <path d="M176 92Q205 36 234 92L240 156L170 156Z" fill="#ff6fa1" opacity=".9"/>
+      <circle cx="205" cy="92" r="21" fill="#f6c9a0"/>
+      <circle cx="205" cy="78" r="2.8" fill="#e53935"/>
+      <circle cx="198" cy="92" r="2.6" fill="#1b1b2f"/><circle cx="212" cy="92" r="2.6" fill="#1b1b2f"/>
+      <path d="M198 101Q205 106 212 101" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M190 118Q205 134 220 118" fill="none" stroke="#ffc107" stroke-width="4" stroke-linecap="round"/>
+      <!-- lotus -->
+      <g transform="translate(238 150)">
+        <ellipse cx="-9" cy="-4" rx="5" ry="11" fill="#ff8fb8" transform="rotate(-30)"/>
+        <ellipse cx="9" cy="-4" rx="5" ry="11" fill="#ff8fb8" transform="rotate(30)"/>
+        <ellipse cx="0" cy="-6" rx="6" ry="13" fill="#ff5c9a"/>
+      </g>
+      <!-- hearts -->
+      <text class="hrt" x="146" y="44" font-size="26">❤️</text>
+      <text class="hrt" x="40" y="190" font-size="18" style="animation-delay:.4s">🦚</text>
+      <text class="hrt" x="256" y="70" font-size="18" style="animation-delay:.8s">🪷</text>
+    </svg>
+  </div>
+  <h1>Radhe Krishna 🙏</h1>
+  <p>Radha Rani ane Krishna bhagwan na aashirvad hamesha tara par rahe. Tu khush rahe, swasth rahe ane masti karto rahe!</p>
+  <button class="btn" data-next="p3">Wish mango 🕯️</button>
+</section>
+
+<!-- PAGE 3: candles -->
+<section class="page" id="p3">
+  <h1>Phoonk maar! 💨</h1>
+  <p>Dil ma wish mangi ne badhi candles upar tap kar</p>
+  <div>
+    <div class="candles" id="candles"></div>
+    <div class="tbase">🍰</div>
+  </div>
+  <p id="cmsg">Haji <b id="left">5</b> candle baki che!</p>
+  <button class="btn" id="cnext" data-next="p4" style="display:none">Wish mangai gai ✨</button>
+</section>
+
+<!-- PAGE 4: report card -->
+<section class="page" id="p4">
+  <div class="card">
+    <h2>📋 <span class="nm"></span> nu Report Card</h2>
+    <div class="stat"><b><span>Akkal 🧠</span><span>2%</span></b><div class="bar"><i data-w="2"></i></div></div>
+    <div class="stat"><b><span>Khavani bhookh 🍕</span><span>1000%</span></b><div class="bar"><i data-w="100"></i></div></div>
+    <div class="stat"><b><span>Sootvani skill 😴</span><span>Olympic</span></b><div class="bar"><i data-w="96"></i></div></div>
+    <div class="stat"><b><span>Mara Wi-Fi nu password yaad 📶</span><span>0%</span></b><div class="bar"><i data-w="0"></i></div></div>
+    <div class="stat"><b><span>Best bhai banva ma ❤️</span><span>∞</span></b><div class="bar"><i class="g" data-w="100"></i></div></div>
+  </div>
+  <p>Result: <b>Pass</b>, grace marks sathe 😂</p>
+  <button class="btn" data-next="p5">Pan ek vaat che... 🤫</button>
+</section>
+
+<!-- PAGE 5: sorry -->
+<section class="page" id="p5">
+  <div class="big cry">🐻<span class="tear">💧</span></div>
+  <h1>Sorryyy! 🥺</h1>
+  <p>Tara birthday na divas j wish karvanu rahi gayu. Dimag ma Wi-Fi nahotu, sachu! 🙈</p>
+  <p><b>Maaf kari dese ne?</b></p>
+  <div class="row">
+    <button class="btn" id="yes">Haa, maaf! 😎</button>
+    <button class="btn alt" id="no">Na 😤</button>
+  </div>
+</section>
+
+<!-- PAGE 6: thanks -->
+<section class="page" id="p6">
+  <div class="big">🥹</div>
+  <h1>Thank you, <span class="nm"></span>!</h1>
+  <p>Tu bhale Canada ma hoy, pan dil thi to haji Vadodara j che. Miss you, bhai! Jaldi malishu ❤️</p>
+  <div class="crew"><span>🍁</span><span>🎉</span><span>🍰</span><span>🎈</span></div>
+  <button class="btn alt" data-next="p1">Pachhu jou 🔁</button>
+</section>
+
+<script>
+/* ====== AAMA FERFAR KARO ====== */
+var BHAI_NAME = "Bhai";   // <-- bhai nu naam lakho, jem ke "Rahul"
+/* ============================== */
+
+document.querySelectorAll('.nm').forEach(function(e){e.textContent=BHAI_NAME});
+
+// background floaters
+var bg=document.getElementById('bg'),em=['🎈','🎉','⭐','🍬','🎁'];
+for(var i=0;i<14;i++){var s=document.createElement('i');s.textContent=em[i%em.length];
+ s.style.left=Math.random()*100+'%';s.style.animationDuration=(7+Math.random()*8)+'s';
+ s.style.animationDelay=(-Math.random()*10)+'s';bg.appendChild(s)}
+
+function show(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  if(id==='p4'){
+    var bars=document.querySelectorAll('#p4 .bar i');
+    bars.forEach(function(b){b.style.width='0'});
+    setTimeout(function(){bars.forEach(function(b){b.style.width=b.dataset.w+'%'})},150);
+  }
+}
+document.querySelectorAll('[data-next]').forEach(function(b){
+  b.addEventListener('click',function(){show(b.dataset.next)});
+});
+
+/* ---------- confetti ---------- */
+var cv=document.getElementById('c'),cx=cv.getContext('2d'),bits=[],running=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function boom(n){
+  var cols=['#ff5a4f','#ffd23f','#3ddc97','#4aa8ff','#b36bff'];
+  for(var i=0;i<(n||160);i++)bits.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*16,vy:Math.random()*-16-3,
+   r:Math.random()*7+4,c:cols[i%5],a:Math.random()*6,life:140});
+  if(!running){running=true;loop()}
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits=bits.filter(function(b){return b.life>0});
+  bits.forEach(function(b){b.x+=b.vx;b.y+=b.vy;b.vy+=.4;b.a+=.2;b.life--;
+   cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle=b.c;cx.fillRect(-b.r/2,-b.r/2,b.r,b.r*.6);cx.restore()});
+  if(bits.length)requestAnimationFrame(loop);else running=false;
+}
+
+/* ---------- Happy Birthday music (Web Audio, no file needed) ---------- */
+var AC=null,master=null,playing=false,timer=null,muted=false;
+var G4=392,A4=440,B4=494,C5=523,D5=587,E5=659,F5=698,G5=784;
+var tune=[[G4,.75],[G4,.25],[A4,1],[G4,1],[C5,1],[B4,2],
+          [G4,.75],[G4,.25],[A4,1],[G4,1],[D5,1],[C5,2],
+          [G4,.75],[G4,.25],[G5,1],[E5,1],[C5,1],[B4,1],[A4,1],
+          [F5,.75],[F5,.25],[E5,1],[C5,1],[D5,1],[C5,2]];
+function playTune(){
+  if(!playing)return;
+  var beat=.46,t=AC.currentTime+.1;
+  tune.forEach(function(n){
+    var o=AC.createOscillator(),g=AC.createGain();
+    o.type='triangle';o.frequency.value=n[0];
+    var d=n[1]*beat;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.03);
+    g.gain.exponentialRampToValueAtTime(.001,t+d*.95);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+d);
+    t+=d;
+  });
+  timer=setTimeout(playTune,(t-AC.currentTime+1)*1000);
+}
+function startMusic(){
+  try{
+    if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.35;master.connect(AC.destination)}
+    if(AC.state==='suspended')AC.resume();
+    if(!playing){playing=true;playTune()}
+    document.getElementById('mute').style.display='block';
+  }catch(e){}
+}
+document.getElementById('mute').addEventListener('click',function(){
+  muted=!muted;if(master)master.gain.value=muted?0:.35;
+  this.textContent=muted?'🔇':'🔊';
+});
+
+/* ---------- page 1: gift ---------- */
+var gift=document.getElementById('gift');
+function openGift(){startMusic();boom();show('p2');setTimeout(boom,300)}
+gift.addEventListener('click',openGift);
+gift.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')openGift()});
+
+/* ---------- page 3: candles ---------- */
+var cwrap=document.getElementById('candles'),left=5;
+for(var k=0;k<5;k++){
+  var c=document.createElement('button');c.className='candle';c.setAttribute('aria-label','Candle '+(k+1));
+  c.innerHTML='<span class="f">🔥</span><span class="s">🕯️</span>';
+  c.addEventListener('click',function(){
+    if(this.classList.contains('out'))return;
+    this.classList.add('out');this.querySelector('.f').textContent='💨';left--;
+    document.getElementById('left').textContent=left;
+    if(left===0){
+      document.getElementById('cmsg').textContent='Wah! Wish pakki puri thase 🎉';
+      document.getElementById('cnext').style.display='';boom(200);
+    }
+  });
+  cwrap.appendChild(c);
+}
+
+/* ---------- page 5: runaway No button ---------- */
+var no=document.getElementById('no'),tries=0,
+ msgs=['Na 😤','Pakdi to jo 😏','Haha chuk gayo!','Su kare che yaar 😭','Have haa bol 🥺','Last chance 😡','Haa kahi de ne! 🙏'];
+function dodge(e){
+  e.preventDefault();tries++;
+  no.textContent=msgs[Math.min(tries,msgs.length-1)];
+  no.style.position='fixed';
+  no.style.left=Math.random()*(innerWidth-no.offsetWidth-20)+10+'px';
+  no.style.top=Math.random()*(innerHeight-no.offsetHeight-20)+10+'px';
+  no.style.zIndex=20;
+}
+no.addEventListener('mouseenter',dodge);
+no.addEventListener('touchstart',dodge,{passive:false});
+no.addEventListener('click',dodge);
+
+document.getElementById('yes').addEventListener('click',function(){
+  no.style.position='';no.style.left=no.style.top='';tries=0;no.textContent='Na 😤';
+  show('p6');boom(220);setTimeout(boom,400);
+});
+</script>
+</body>
+</html>
